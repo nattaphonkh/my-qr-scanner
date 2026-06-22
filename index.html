@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสแกน QR Code อย่างง่าย</title>
+    <!-- 1. ดึงคลังโปรแกรม JavaScript สแกนคิวอาร์โค้ดผ่านลิงก์ออนไลน์ -->
+    <script src="https://unpkg.com" type="text/javascript"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        #reader { width: 100%; max-width: 500px; margin: 0 auto; background: #f0f0f0; }
+        #result { margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+
+    <h2>📷 สแกน QR Code ของคุณ</h2>
+    
+    <!-- ช่องแสดงภาพจากกล้อง -->
+    <div id="reader"></div>
+    
+    <!-- ช่องแสดงผลลัพธ์ข้อมูลที่สแกนได้ -->
+    <div id="result">ข้อมูลจะปรากฏที่นี่...</div>
+
+    <script>
+        // 2. ฟังก์ชันทำงานเมื่อสแกนสำเร็จ
+        function onScanSuccess(decodedText, decodedResult) {
+            // แสดงข้อมูลที่สแกนได้บนหน้าจอ
+            document.getElementById('result').innerText = "สแกนสำเร็จ: " + decodedText;
+            
+            // ตรงนี้คุณสามารถใช้ JavaScript ยิงข้อมูลไปหาไฟล์ PHP ของคุณได้เลย เช่น:
+            /*
+            fetch('check_qr.php?code=' + decodedText)
+                .then(res => res.text())
+                .then(data => alert(data));
+            */
+        }
+
+        // 3. ฟังก์ชันทำงานเมื่อสแกนไม่สำเร็จ (กำลังหาคิวอาร์โค้ดอยู่)
+        function onScanFailure(error) {
+            // ปล่อยว่างไว้ได้ ไม่ต้องให้แสดงอะไรเพื่อไม่ให้รกหน้าจอ
+        }
+
+        // 4. สั่งเปิดใช้งานกล้องสแกน
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", 
+            { fps: 10, qrbox: {width: 250, height: 250} }, 
+            /* verbose= */ false
+        );
+        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+    </script>
+</body>
+</html>
